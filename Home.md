@@ -49,13 +49,14 @@ After building, open xcworkspace project.
 
 ### 1.4.2 Deploy to Android 
 
-In the Unity editor, select Assets > Play Services Resolver > Android Resolver > Force Resolve. The Unity Play Services Resolver library will copy the declared dependencies into the Assets/Plugins/Android directory of your Unity app.  
+In the Unity editor, select `Assets > Play Services Resolver > Android Resolver > Force Resolve. The Unity Play Services Resolver library will copy the declared dependencies into the `Assets/Plugins/Android` directory of your Unity app.  
 <img src='resources/force_resolve.png'>
 
 ## 1.5 Config Parametrs
 ### 1.5.1 Config the iOS parameters
 Add the following parameters into the `info.plist`.
 You can find the `info.plist` in your Xcode project.
+
 `warning: You can contact PM for all of these IDs .`
 
 ```
@@ -70,7 +71,7 @@ You can find the `info.plist` in your Xcode project.
 Modify the prameters in `Assets/Plugins/Android/assets/ZplayConfig.xml` file.
 <img src='resources/android-setting.png'>  
 
-`warning: You can contact PM for this IDs .`
+`warning: For GameID, ChannelID, Zplay_SDK_KEY parameters in ZplayConfig.xml file, please contact PM for all of these IDs.`
 
 # 2 Integration
 ## 2.1 Create AntiAddictionSDK object
@@ -159,7 +160,7 @@ AntiAddictionSDK antiAddictionSDK;
     }
 
 // Warning view callback
-// You should listen to the following callbcak and adjust your app's UI logic.
+// You should listen to the following callbcaks and modify your app's UI logic.
     // Tells the delegate that an warning view has been shown.
     public void HandleWarningHasBeenShown(object sender, EventArgs args)
     {
@@ -172,10 +173,10 @@ AntiAddictionSDK antiAddictionSDK;
     {
         print("AntiAddiction---HandleUserClickLoginButtonInPayment");
     }
-    // When the remaining time of tourists is insufficient, SDK will present a warning view.
-    // The user can select login or quit game.
-    // When user click login button this method will be called.
-    // Then you should show the login UI to user and if the user close the login UI, the game will be over.
+
+    // [Important] Receive this callback means the user has been in the game as a guest for a long time
+    // [Important] SDK pops up a pop-up window for users to log in to continue or exit the game
+    // [Important] The game should requires the user to log in, and the APP should handle the logic that the user cannot continue the game without login.
     public void HandleUserClickLoginButtonInNoTimeLeft(object sender, EventArgs args)
     {
         print("AntiAddiction---HandleUserClickLoginButtonInNoTimeLeft");
@@ -214,7 +215,7 @@ AntiAddictionSDK antiAddictionSDK;
 }
 ```  
 
-## 2.2 Show privacy policy View
+## 2.2 Show privacy policy
 Call this method when app did finish launing.
 You should call this method every time app start.
 
