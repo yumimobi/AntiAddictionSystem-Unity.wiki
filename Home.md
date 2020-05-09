@@ -216,8 +216,8 @@ AntiAddictionSDK antiAddictionSDK;
 ```  
 
 ## 2.2 Show privacy policy
-Call this method when app did finish launing.
-You should call this method every time app start.
+Call this method when the app start.
+Make sure you call this method every time what app start.
 
 ```c#
 if (antiAddictionSDK != null)
@@ -260,11 +260,11 @@ if (antiAddictionSDK != null)
 }
 ```
 
-#### 2.3.3 Login with third party SDK
-`If your APP has access to WeChat SDK, QQ SDK or the other SDK , you need to call this interface.`
+#### 2.3.3 Login with third-party SDK
+`If your APP has access to WeChat SDK, QQ SDK, or the other SDK, you need to call this interface.`
 
-After login with Wechat or QQ, you can get one or two unique id.
-Then pass the unique id to anti-addiction SDK by the following interface.
+After login with Wechat or QQ, you can get one unique user ID.
+Then pass the unique ID to anti-addiction SDK by the following interface.
 
 You should monitor `HandleLoginSuccess ()`, `HandleLoginFail ()` to determine whether the user has logged in successfully, and then execute the application logic.
 
