@@ -1,8 +1,8 @@
-# Get Started
+# 1. Get Started
 
 This guide is intended for publishers who want to integrate the AntiAddictionSystem.
 
-# Prerequisites
+# 1.1 Prerequisites
 
 - To deploy to iOS  
   - Xcode 10 or higher  
@@ -14,7 +14,7 @@ This guide is intended for publishers who want to integrate the AntiAddictionSys
 
 - [Access to Demo](https://github.com/yumimobi/AntiAddictionSystem-Unity)
 
-## Download the AntiAddictionSystem Unity plugin  
+## 1.2 Download the AntiAddictionSystem Unity plugin  
 
 The AntiAddictionSystem Unity plugin enables Unity developers to easily serve AntiAddictionSystemSDK on Android and iOS apps without having to write Java or Objective-C code. The plugin provides a C# interface for requesting ads that is used by C# scripts in your Unity project.
 
@@ -23,7 +23,7 @@ Use the links below to download the Unity package for the plugin or to take a lo
 [Download the Plugin](https://github.com/Atmosplay/AtmosplayAds-Unity/releases/download/3.1.0/AtmosplayAds.unitypackage)    
 [View Source Code](https://github.com/yumimobi/AntiAddictionSystem-Unity)  
 
-## Import the AntiAddictionSystem Unity plugin  
+## 1.3 Import the AntiAddictionSystem Unity plugin  
 Open your project in the Unity editor.   
 Select Assets > Import Package > Custom Package and find the AntiAddictionSystem.unitypackage file you downloaded.  
 
@@ -33,13 +33,13 @@ Make sure all of the files are selected and click Import.
 
 <img src='resources/import_custom_package.png'>
 
-## Include the AntiAddictionSystem SDK
+## 1.4 Include the AntiAddictionSystem SDK
 
 The AntiAddictionSystem Unity plugin is distributed with the Unity [Play Services Resolver library](https://github.com/googlesamples/unity-jar-resolver). This library is intended for use by any Unity plugin that requires access to Android specific libraries (e.g., AARs) or iOS CocoaPods. It provides Unity plugins the ability to declare dependencies, which are then automatically resolved and copied into your Unity project.
 
 Follow the steps listed below to ensure your project includes the Atmosplay Ads SDK.
 
-### Deploy to iOS
+### 1.4.1 Deploy to iOS
 
 No additional steps are required to include the AntiAddictionSystem SDK into the Unity project.
 
@@ -47,15 +47,16 @@ After building, open xcworkspace project.
 
 *Note: iOS dependencies are identified using CocoaPods. CocoaPods is run as a post build process step.*  
 
-### Deploy to Android 
+### 1.4.2 Deploy to Android 
 
 In the Unity editor, select Assets > Play Services Resolver > Android Resolver > Force Resolve. The Unity Play Services Resolver library will copy the declared dependencies into the Assets/Plugins/Android directory of your Unity app.  
 <img src='resources/force_resolve.png'>
 
-### Config the iOS prameters
-Add the following prameters into the `info.plist`.
+## 1.5 Config Parametrs
+### 1.5.1 Config the iOS parameters
+Add the following parameters into the `info.plist`.
 You can find the `info.plist` in your Xcode project.
-`warning: You can contact PM for this IDs .`
+`warning: You can contact PM for all of these IDs .`
 
 ```
     <key>gamecode</key>
@@ -65,13 +66,14 @@ You can find the `info.plist` in your Xcode project.
     <key>zkey</key>
     <string>3756116173</string>
 ```
-### Config the Android prameters
+### 1.5.2 Config the Android prameters
 Modify the prameters in `Assets/Plugins/Android/assets/ZplayConfig.xml` file.
 <img src='resources/android-setting.png'>  
 
 `warning: You can contact PM for this IDs .`
 
-## Create AntiAddictionSDK object
+# 2 Integration
+## 2.1 Create AntiAddictionSDK object
 
 ```c#
 using System;
@@ -212,7 +214,7 @@ AntiAddictionSDK antiAddictionSDK;
 }
 ```  
 
-### Show privacy policy View
+## 2.2 Show privacy policy View
 Call this method when app did finish launing.
 You should call this method every time app start.
 
@@ -223,13 +225,13 @@ if (antiAddictionSDK != null)
 }
 ```  
 
-### Login API
+## 2.3 Login API
 
 <span style="color:rgb(150,0,0);">
 <b>Warning:</b> The application must choose one of the following login methods to log in. After login success, the anti-addiction SDK will automatically pop up the user real-name authentication interface. We provide 4 login api as the following.
 </span>
 
-##### 1. Anti Addiction SDK login UI
+##### 2.3.1 Anti Addiction SDK login UI
 `If your APP has no login function and no login interface, use the login function of the anti-addiction SDK to call this interface.`
 
 You only need to monitor `HandleLoginSuccess ()`, `HandleLoginFail ()` to determine whether the user has logged in successfully, and then execute the application logic.
@@ -241,7 +243,7 @@ if (antiAddictionSDK != null)
 }
 ```
 
-##### 2. Login with username and password
+##### 2.3.2 Login with username and password
 `If your APP has a login UI, just use our login interface`
 
 If the application uses the login interface designed by yourself. You can pass the account and password to the anti-addiction SDK by the following interface.
@@ -257,7 +259,7 @@ if (antiAddictionSDK != null)
 }
 ```
 
-##### 3. Login with third party SDK
+##### 2.3.3 Login with third party SDK
 `If your APP has access to WeChat SDK, QQ SDK or the other SDK , you need to call this interface.`
 
 After login with Wechat or QQ, you can get one or two unique id.
@@ -275,7 +277,7 @@ if (antiAddictionSDK != null)
 }
 ```
 
-##### 4. Login with Zplay SDK
+##### 2.3.4 Login with Zplay SDK
 If you use the SDK developed by Zplay, you can get a ZplayID after login.
 Pass the ZplayID to anti-addiction SDK.
 
@@ -289,7 +291,7 @@ if (antiAddictionSDK != null)
 }
 ```
 
-### Real-name authentication in the tourist mode 
+## 2.4 Real-name authentication in the tourist mode 
 Before Login success, user is in tourist mode.
 In this mode, you can show the auth view by following interface.
 
@@ -300,7 +302,7 @@ if (antiAddictionSDK != null)
 }
 ```
 
-### Login out
+## 2.5 Login out
 If user can change account in your app, you should call the following interface before account changing.
 
 ```c#
@@ -310,13 +312,13 @@ if (antiAddictionSDK != null)
 }
 ```
 
-### Payment API
+## 2.6 Payment API
 According to Chinese regulations, there is a limit on the single payment amount and the cumulative monthly payment amount of minors in the game. 
 So before user payment, the interface  `CheckNumberLimitBeforePayment()` needs to be called. 
 
 If the user pays successfully, you should call `ReportNumberAfterPayment()`.
 
-##### 1. Check if this user purchase can be paid
+##### 2.6.1 Check if this user purchase can be paid
 
 You should listen `HandleCanPay()`,`HandleProhibitPay()`.
 
@@ -328,7 +330,7 @@ if (antiAddictionSDK != null)
 }
 ```
 
-##### 2. Report to anti-AddictionSDK after user pays successfully
+##### 2.6.2 Report to anti-AddictionSDK after user pays successfully
 
 ```c#
 if (antiAddictionSDK != null)
@@ -338,8 +340,8 @@ if (antiAddictionSDK != null)
 }
 ```
 
-### Other API
-##### 1. Get user login status
+## 2.7 Other API
+##### 2.7.1 Get user login status
 
 ```c#
 if (antiAddictionSDK != null)
@@ -351,7 +353,7 @@ if (antiAddictionSDK != null)
 }
 ```
 
-##### 2. Get user auth status
+##### 2.7.2 Get user auth status
 
 ```c#
 if (antiAddictionSDK != null)
@@ -363,7 +365,7 @@ if (antiAddictionSDK != null)
 }
 ```
 
-##### 3. Application will enter background
+##### 2.7.3 Application will enter background
 Only call this api in android.
 
 <span style="color:rgb(255,0,0);">
@@ -378,7 +380,7 @@ if (antiAddictionSDK != null)
 }
 ```
 
-##### 4. Application will enter foreground
+##### 2.7.4 Application will enter foreground
 Only call this api in android.
 
 <span style="color:rgb(255,0,0);">
