@@ -231,7 +231,7 @@ if (antiAddictionSDK != null)
 <b>Warning:</b> The application must choose one of the following login methods to log in. After login success, the anti-addiction SDK will automatically pop up the user real-name authentication interface. We provide 4 login api as the following.
 </span>
 
-##### 2.3.1 Anti Addiction SDK login UI
+#### 2.3.1 Anti Addiction SDK login UI
 `If your APP has no login function and no login interface, use the login function of the anti-addiction SDK to call this interface.`
 
 You only need to monitor `HandleLoginSuccess ()`, `HandleLoginFail ()` to determine whether the user has logged in successfully, and then execute the application logic.
@@ -243,7 +243,7 @@ if (antiAddictionSDK != null)
 }
 ```
 
-##### 2.3.2 Login with username and password
+#### 2.3.2 Login with username and password
 `If your APP has a login UI, just use our login interface`
 
 If the application uses the login interface designed by yourself. You can pass the account and password to the anti-addiction SDK by the following interface.
@@ -259,7 +259,7 @@ if (antiAddictionSDK != null)
 }
 ```
 
-##### 2.3.3 Login with third party SDK
+#### 2.3.3 Login with third party SDK
 `If your APP has access to WeChat SDK, QQ SDK or the other SDK , you need to call this interface.`
 
 After login with Wechat or QQ, you can get one or two unique id.
@@ -277,7 +277,7 @@ if (antiAddictionSDK != null)
 }
 ```
 
-##### 2.3.4 Login with Zplay SDK
+#### 2.3.4 Login with Zplay SDK
 If you use the SDK developed by Zplay, you can get a ZplayID after login.
 Pass the ZplayID to anti-addiction SDK.
 
@@ -318,7 +318,7 @@ So before user payment, the interface  `CheckNumberLimitBeforePayment()` needs t
 
 If the user pays successfully, you should call `ReportNumberAfterPayment()`.
 
-##### 2.6.1 Check if this user purchase can be paid
+#### 2.6.1 Check if this user purchase can be paid
 
 You should listen `HandleCanPay()`,`HandleProhibitPay()`.
 
@@ -330,7 +330,7 @@ if (antiAddictionSDK != null)
 }
 ```
 
-##### 2.6.2 Report to anti-AddictionSDK after user pays successfully
+#### 2.6.2 Report to anti-AddictionSDK after user pays successfully
 
 ```c#
 if (antiAddictionSDK != null)
@@ -341,7 +341,7 @@ if (antiAddictionSDK != null)
 ```
 
 ## 2.7 Other API
-##### 2.7.1 Get user login status
+#### 2.7.1 Get user login status
 
 ```c#
 if (antiAddictionSDK != null)
@@ -353,7 +353,7 @@ if (antiAddictionSDK != null)
 }
 ```
 
-##### 2.7.2 Get user auth status
+#### 2.7.2 Get user auth status
 
 ```c#
 if (antiAddictionSDK != null)
@@ -365,7 +365,7 @@ if (antiAddictionSDK != null)
 }
 ```
 
-##### 2.7.3 Application will enter background
+#### 2.7.3 Application will enter background
 Only call this api in android.
 
 <span style="color:rgb(255,0,0);">
@@ -380,7 +380,7 @@ if (antiAddictionSDK != null)
 }
 ```
 
-##### 2.7.4 Application will enter foreground
+#### 2.7.4 Application will enter foreground
 Only call this api in android.
 
 <span style="color:rgb(255,0,0);">
