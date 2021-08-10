@@ -20,7 +20,7 @@ The AntiAddictionSystem Unity plugin enables Unity developers to easily serve An
 
 Use the links below to download the Unity package for the plugin or to take a look at its code on GitHub.  
 
-[Download the Plugin](https://github.com/yumimobi/AntiAddictionSystem-Unity/releases/download/1.1.6/AntiAddictionSystem.unitypackage)    
+[Download the Plugin](https://github.com/yumimobi/AntiAddictionSystem-Unity/releases/download/1.1.3/AntiAddictionSystem.unitypackage)    
 [View Source Code](https://github.com/yumimobi/AntiAddictionSystem-Unity)  
 
 ## 1.3 Import the AntiAddictionSystem Unity plugin  
