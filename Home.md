@@ -20,7 +20,7 @@ The AntiAddictionSystem Unity plugin enables Unity developers to easily serve An
 
 Use the links below to download the Unity package for the plugin or to take a look at its code on GitHub.  
 
-[Download the Plugin](https://github.com/yumimobi/AntiAddictionSystem-Unity/releases/download/1.0.6/AntiAddictionSystem.unitypackage)    
+[Download the Plugin](https://github.com/yumimobi/AntiAddictionSystem-Unity/releases/download/1.1.6/AntiAddictionSystem.unitypackage)    
 [View Source Code](https://github.com/yumimobi/AntiAddictionSystem-Unity)  
 
 ## 1.3 Import the AntiAddictionSystem Unity plugin  
@@ -97,6 +97,7 @@ AntiAddictionSDK antiAddictionSDK;
     antiAddictionSDK.OnLoginHasBeenShown += HandleLoginHasBeenShown;
     antiAddictionSDK.OnLoginHasBeenDismissed += HandleLoginHasBeenDismissed;
     antiAddictionSDK.OnLoginFail += HandleLoginFail;
+    antiAddictionSDK.OnSwitch += HandleSwitch;
     antiAddictionSDK.OnUserAuthVcHasBeenShown += HandleUserAuthVcHasBeenShown;
     antiAddictionSDK.OnUserAuthSuccess += HandleUserAuthSuccess;
     antiAddictionSDK.OnWarningHasBeenShown += HandleWarningHasBeenShown;
@@ -145,6 +146,12 @@ AntiAddictionSDK antiAddictionSDK;
     public void HandleLoginFail(object sender, EventArgs args)
     {
         print("AntiAddiction---HandleLoginFail");
+    }
+
+    // User clicks the switch account button, please guide the user to switch account
+    public void HandleSwitch(object sender, EventArgs args)
+    {
+        print("AntiAddiction---HandleSwitch");
     }
 
 // Auth callback
